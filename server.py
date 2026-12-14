@@ -218,6 +218,13 @@ def pluggy_atualizar(item_id: str) -> dict:
     return {"item_id": d.get("id"), "status": d.get("status"), "execucao": d.get("executionStatus"),
             "aviso": "Atualização solicitada; consulte pluggy_contas em alguns minutos."}
 
+# Módulo Clips (GLPI Grupo Tapajós). Se falhar ao carregar, a Cora continua funcionando.
+try:
+    import clips
+    clips.registrar(mcp)
+except Exception as e:  # noqa: BLE001
+    print(f"[clips] módulo não carregado: {e}")
+
 if __name__ == "__main__":
     if os.environ.get("MCP_TRANSPORT", "stdio") == "http":
         mcp.settings.host = "0.0.0.0"
